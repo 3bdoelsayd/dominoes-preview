@@ -14,7 +14,7 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
-  <base href="/">
+  <base href="/dominoes-preview/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -196,24 +196,6 @@
       }
       mount();
       setTimeout(tick, 250);
-    })();
-  </script>
-  <script>
-    /* No service worker: it used to keep an old build in front of the new one
-       and leave the page on the boot screen. Clearing it once is enough. */
-    (function () {
-      try {
-        if (navigator.serviceWorker) {
-          navigator.serviceWorker.getRegistrations().then(function (rs) {
-            rs.forEach(function (r) { r.unregister(); });
-          });
-        }
-        if (window.caches) {
-          caches.keys().then(function (ks) {
-            ks.forEach(function (k) { caches.delete(k); });
-          });
-        }
-      } catch (e) {}
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
